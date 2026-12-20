@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { useMovimiento } from "@/hooks/useMovimiento";
+import { useTelones } from "@/hooks/useTelones";
 import { useToque } from "@/hooks/useToque";
 import { Cabecera } from "./Cabecera";
 import { PanelMenu } from "./PanelMenu";
@@ -11,6 +12,7 @@ export function Marco() {
   const [abierto, setAbierto] = useState(false);
   const cerrar = useCallback(() => setAbierto(false), []);
   useMovimiento(pathname);
+  useTelones();
   useToque();
 
   return (

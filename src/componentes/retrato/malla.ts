@@ -79,7 +79,7 @@ export function iniciarMalla(lienzo: HTMLCanvasElement, img: HTMLImageElement, p
 
   const pintar = () => {
     const grupos: Linea[][] = Array.from({ length: NIVELES }, () => []);
-    for (const l of lineas) grupos[Math.min(NIVELES - 1, Math.floor((l.op / tope) * NIVELES))].push(l);
+    for (const l of lineas) if (l.op > 0.008) grupos[Math.min(NIVELES - 1, Math.floor((l.op / tope) * NIVELES))].push(l);
     ctx.clearRect(0, 0, ancho, alto);
     grupos.forEach((g, i) => {
       if (!g.length) return;

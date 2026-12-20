@@ -1,4 +1,4 @@
 /* Cierre y pie */
-.cierre { background: var(--negro); color: #fff; margin-top: var(--espacio-sec); padding: var(--espacio-sec) var(--lado); min-height: calc(100svh - var(--barra) - 4.7rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.cierre { padding: var(--espacio-sec) var(--lado); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .cierre h2 { font-size: clamp(2.7rem, 8vw, 7.5rem); max-width: 11em; letter-spacing: -.04em; }
-.pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem var(--lado); background: var(--negro); color: #fff; }
+.pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem var(--lado); border-top: 1px solid var(--linea); }

@@ -1,0 +1,6 @@
+/* Telones: cada uno se queda quieto al llegar a su final y el siguiente lo tapa, como pasa con el hero */
+.telon { position: sticky; top: min(0px, 100svh - var(--alto, 9999px)); min-height: 100svh; padding-bottom: clamp(5rem, 16svh, 10rem); background: var(--bg); color: var(--texto); }
+/* Certificaciones va más cerca de Formación, para que las dos queden arriba antes del cambio */
+#certificaciones { --espacio-sec: clamp(4rem, 7vw, 6.5rem); }
+.sin-pegar .telon { position: relative; top: 0; }
+.oscuro { --bg: var(--negro); --texto: #fff; --texto-2: #b4b4b0; --linea: #343432; --senal: var(--verde-vivo); --relleno-logros: var(--verde-vivo); /* el café no se distingue sobre negro */ }

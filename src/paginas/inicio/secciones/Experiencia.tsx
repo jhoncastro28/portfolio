@@ -3,7 +3,7 @@ import { experiencia } from "@/datos";
 
 export function Experiencia() {
   return (
-    <section className="seccion dos" id="experiencia">
+    <section className="seccion dos telon" id="experiencia">
       <Etiqueta>Experiencia</Etiqueta>
       <div>
         <div className="cargo"><Titulo texto="Seguros SURA" /><p>Practicante de Tecnología<br />Enero de 2026 – Actualidad</p></div>

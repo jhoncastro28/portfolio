@@ -19,8 +19,10 @@ export function Inicio() {
         <Proyectos />
         <Habilidades />
         <Experiencia />
-        <Formacion />
-        <Certificaciones />
+        <div className="telon oscuro">
+          <Formacion />
+          <Certificaciones />
+        </div>
         <Contacto />
       </div>
     </>

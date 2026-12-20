@@ -3,13 +3,13 @@
 .fila, .logros li, .certificados li { transition: background-color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease); }
 @media (hover: hover) {
   .fila:hover, .logros li:hover, .certificados li:hover { --texto-2: #fff; color: #fff; background: var(--senal); box-shadow: -1.1rem 0 var(--senal), 1.1rem 0 var(--senal); }
-  .logros li:hover { --senal: var(--marron); }
+  .logros li:hover { --senal: var(--relleno-logros, var(--marron)); }
   .siguiente:hover { background: var(--senal); color: #fff; }
   .lista a:hover .lista-foto { outline: 6px solid var(--verde); }
 }
 /* En el celular, lo mismo al tocarla con el dedo (useToque) */
 .fila.tocado, .logros li.tocado, .certificados li.tocado { --texto-2: #fff; color: #fff; background: var(--senal); box-shadow: -1.1rem 0 var(--senal), 1.1rem 0 var(--senal); }
-.logros li.tocado { --senal: var(--marron); }
+.logros li.tocado { --senal: var(--relleno-logros, var(--marron)); }
 @media (hover: none) {
   .fila, .logros li, .certificados li { -webkit-tap-highlight-color: transparent; }
   .siguiente:active { background: var(--senal); color: #fff; }

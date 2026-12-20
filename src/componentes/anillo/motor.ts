@@ -1,5 +1,6 @@
 import type { Proyecto } from "@/datos";
 import { AJUSTES, ENTRE_LINEAS, LINEA_MAX, LINEAS, POR_PIXEL } from "./ajustes";
+import { sinPegar } from "@/hooks/sinPegar";
 import { acotar, empuje, modulo, TAU } from "./matematicas";
 import { preferencia, tic } from "./sonido";
 
@@ -13,6 +14,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const lineas = [...e.querySelectorAll<HTMLElement>(".dial i")];
   const [nombre, categoria] = e.querySelectorAll<HTMLElement>(".dial b, .dial small");
   const n = cartas.length, rectos = cartas.map(() => 0);
+  const telon = e.closest(".telon");
   const corte = new AbortController();
   const { signal } = corte;
   const porPixel = matchMedia("(pointer: coarse)").matches ? POR_PIXEL.dedo : POR_PIXEL.rueda;
@@ -27,7 +29,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
     // El anillo se queda en pantalla lo justo para que el scroll pase por todos los proyectos
     recorrido = proyectos.length / porPixel;
     e.style.height = `${alto + recorrido}px`;
-    inicio = e.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(caja).top);
+    inicio = sinPegar(() => e.getBoundingClientRect().top) + scrollY - parseFloat(getComputedStyle(caja).top);
     leerScroll();
   };
 
@@ -91,11 +93,12 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const cuadroNuevo = (ahora: number) => {
     const dt = Math.min((ahora - ultimo) / 1000, 0.05);
     ultimo = ahora;
+    cuadro = requestAnimationFrame(cuadroNuevo);
+    if (telon?.classList.contains("tapado")) return; // otra sección lo cubre: no hace falta moverlo
     // La entrada espera a que el anillo ocupe buena parte de la pantalla
     if (entrada > 0 || caja.getBoundingClientRect().top < innerHeight * 0.45) entrada += dt;
     if (entrada > 0 && !document.hidden && !conTeclado) tiempo += dt;
     pintar(dt);
-    cuadro = requestAnimationFrame(cuadroNuevo);
   };
 
   cartas.forEach((c, i) => {

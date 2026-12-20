@@ -9,6 +9,10 @@
 .panel.visible .panel-enlaces a { opacity: 1; transform: none; transition-delay: 0s, calc(.15s + var(--i) * 50ms), calc(.15s + var(--i) * 50ms); }
 .panel .redes { align-self: end; margin: 0; }
 .panel-correo { align-self: end; justify-self: end; }
+/* Abierto desde un fondo negro, sale en claro */
+.menu-claro ~ .panel { --texto-2: #5a5a5a; background: var(--bg); color: var(--texto); }
+.menu-claro ~ .panel :is(.panel-enlaces a, .redes a):is(:hover, :focus-visible) { --texto-2: #fff; color: #fff; }
+.menu-abierto:has(.abierta.menu-claro) { background: var(--bg); }
 .menu-abierto { overflow: hidden; scrollbar-gutter: stable; background: var(--negro); }
 @media (max-width: 767px) {
   .panel { grid-template: auto 1fr auto auto / 1fr; gap: 1.5rem; }

@@ -2,8 +2,8 @@
 ::selection { background: var(--verde); color: #fff; }
 /* Al llegar desde el menú, la etiqueta de la sección queda justo bajo la cabecera, sin restos de la anterior */
 section[id] { scroll-margin-top: calc(var(--barra) + 2rem - var(--espacio-sec)); }
-#proyectos:has(.escena) { margin-top: var(--espacio-sec); }
-#proyectos:has(.escena), #contacto { scroll-margin-top: var(--barra); }
+#proyectos:has(.escena) { margin-top: var(--espacio-sec); padding-bottom: 0; scroll-margin-top: var(--barra); }
+#contacto { scroll-margin-top: 0; padding-bottom: var(--espacio-sec); }
 body { margin: 0; background: var(--bg); color: var(--texto); font: 400 var(--fs-cuerpo)/1.5 "Geist Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }

@@ -4,7 +4,7 @@ import { proyectos } from "@/datos";
 
 export function Proyectos() {
   return (
-    <section id="proyectos" aria-label="Proyectos">
+    <section className="telon" id="proyectos" aria-label="Proyectos">
       <Anillo proyectos={proyectos} titulo={<Etiqueta>Proyectos</Etiqueta>} />
     </section>
   );

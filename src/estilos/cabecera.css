@@ -14,10 +14,14 @@
 .compacta { height: var(--barra); background: rgb(244 244 242 / .976); color: var(--texto); }
 .compacta .logo { transform: scale(.56); }
 .compacta .logo i { color: var(--verde); }
+.compacta.oscura { --dur: .45s; background: rgb(14 14 14 / .976); color: #fff; }
+.compacta.oscura .logo i { color: var(--verde-vivo); }
 .compacta .links-desk, .abierta .links-desk { opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .4s var(--suave), visibility 0s .25s; }
 .compacta .burger, .abierta .burger { opacity: 1; visibility: visible; transform: none; }
-.abierta { background: transparent; color: #fff; }
+.abierta, .compacta.abierta { background: transparent; color: #fff; }
 .abierta .logo i { color: var(--verde-vivo); }
+.cabecera.abierta.menu-claro { color: var(--texto); }
+.cabecera.abierta.menu-claro .logo i { color: var(--verde); }
 .cabecera .logo:hover i { color: var(--marron); }
 .abierta .burger span { transform: rotate(45deg); }
 .abierta .burger span + span { transform: rotate(-45deg); }

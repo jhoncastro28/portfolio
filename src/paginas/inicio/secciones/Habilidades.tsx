@@ -5,7 +5,7 @@ const num = (i: number) => `/0${i + 1}`;
 
 export function Habilidades() {
   return (
-    <section className="seccion" id="habilidades">
+    <section className="seccion telon oscuro" id="habilidades">
       <Etiqueta>Habilidades</Etiqueta>
       <Titulo texto="Lo que sé hacer" />
       <div className="filas">
