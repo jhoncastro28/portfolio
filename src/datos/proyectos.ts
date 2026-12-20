@@ -16,8 +16,8 @@ export const proyectos: Proyecto[] = [
   {
     slug: "almendros", nombre: "Almendros", categoria: "Gestión de inventario y ventas", anio: "2025", portada: "pedidos", color: "#e2a21b",
     resumen: "Sistema para que un negocio administre sus productos, precios, inventario, proveedores, clientes y ventas. Incluye un portal web para los empleados y una aplicación móvil donde cada cliente consulta sus compras y el detalle de cada una.",
-    aporte: "Aporté en la aplicación móvil, donde desarrollé la mayor parte: inicio de sesión con documento, historial y detalle de compras, perfil y pruebas unitarias. En la API trabajé en el acceso de los clientes y en las consultas que usa la aplicación.",
-    rol: "Colaborador en la app móvil y la API, en equipo",
+    aporte: "Contribuí en la aplicación móvil con el inicio de sesión con documento, el historial y detalle de compras, el perfil y pruebas unitarias. En la API aporté en el acceso de los clientes y en las consultas que usa la aplicación.",
+    rol: "Contribuidor en la app móvil y la API",
     stack: ["React Native", "Expo", "TypeScript", "NestJS", "Jest"],
     enlaces: [{ texto: "Código de la app", url: "https://github.com/gabo8191/mobile-almendros" }],
   },
