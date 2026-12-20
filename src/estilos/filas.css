@@ -7,6 +7,13 @@
   .siguiente:hover { background: var(--senal); color: #fff; }
   .lista a:hover .lista-foto { outline: 6px solid var(--verde); }
 }
+/* En el celular, lo mismo al tocarla con el dedo (useToque) */
+.fila.tocado, .logros li.tocado, .certificados li.tocado { --texto-2: #fff; color: #fff; background: var(--senal); box-shadow: -1.1rem 0 var(--senal), 1.1rem 0 var(--senal); }
+.logros li.tocado { --senal: var(--marron); }
+@media (hover: none) {
+  .fila, .logros li, .certificados li { -webkit-tap-highlight-color: transparent; }
+  .siguiente:active { background: var(--senal); color: #fff; }
+}
 .fila { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 1rem 2rem; padding: 1.8rem 0; border-top: 1px solid var(--linea); }
 .fila:last-child { border-bottom: 1px solid var(--linea); }
 .fila h3 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
