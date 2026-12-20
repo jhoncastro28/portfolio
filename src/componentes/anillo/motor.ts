@@ -107,6 +107,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
       if (!c.matches(":focus-visible")) return;
       sobre = i;
       conTeclado = true; // quieto mientras la persona lee
+      leerScroll(); // al enfocar, el navegador pudo haber movido la página
       foco += modulo(i - (giro + n / 4 + objetivo - pos) + n / 2, n) - n / 2;
       leerScroll();
     }, { signal });
