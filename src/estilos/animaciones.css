@@ -1,0 +1,52 @@
+/* Animaciones rotables: la variante activa se elige en config/animaciones.ts */
+.wipe { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.wipe, .wipe > span { transition: transform var(--t-hover) var(--ease); }
+/* La capa entra desde la derecha y su contenido llega con ella */
+.nl .wipe { background: var(--senal); color: #fff; transform: translateX(101%); }
+.nl .wipe .ix { color: inherit; }
+[data-anim-link="ink-wipe"] .nl:is(:hover, :focus-visible) .wipe { transform: none; }
+[data-anim-link="underline"] .nl::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--senal); transform: scaleX(0); transform-origin: 0; transition: transform var(--t-hover) var(--ease); }
+[data-anim-link="underline"] .nl:is(:hover, :focus-visible)::after { transform: none; }
+/* Enlaces de texto: línea fija que al señalar sube y los rellena */
+.sub-linea { padding: 3px 0; background: linear-gradient(var(--senal), var(--senal)) 0 100% / 100% 0 no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size var(--t-hover) var(--ease), color var(--t-hover); }
+.sub-linea:is(:hover, :focus-visible) { background-size: 100% 100%, 100% 1px; color: #fff; }
+/* Botón principal */
+.cta { position: relative; display: inline-flex; align-items: center; gap: 1.6rem; overflow: hidden; margin-bottom: 1.1rem; padding: 7px 7px 7px 1.4rem; background: #fff; color: #000; font-size: 1.25rem; font-weight: 600; }
+.cta .wipe { background: var(--senal); color: #fff; transform: translateX(101%); }
+.cta-texto { display: flex; align-items: center; gap: .75rem; }
+.cta-texto svg { flex: none; width: 24px; height: 24px; }
+.cta .wipe > span { height: 100%; padding-left: 1.4rem; }
+.botones { display: flex; flex-wrap: wrap; gap: 1.8rem 2.5rem; margin-top: 3rem; }
+[data-anim-cta="fill-up"] .cta .wipe { transform: translateY(101%); }
+.cta:is(:hover, :focus-visible) .wipe { transform: none !important; }
+.cta .ar { z-index: 3; }
+/* Flecha en recuadro */
+.ar { position: relative; flex: none; display: block; width: 44px; height: 44px; overflow: hidden; background: var(--senal); color: #fff; font-size: 22px; font-weight: 500; transition: background-color var(--t-hover), color var(--t-hover); }
+a:is(:hover, :focus-visible) .ar { background: #fff; color: #000; }
+.ar > span { position: absolute; inset: 0; display: grid; place-items: center; transition: transform var(--t-hover) var(--ease); }
+.ar .entra { transform: translate(-101%, 101%); }
+[data-anim-arrow="diagonal"] a:is(:hover, :focus-visible) .sale { transform: translate(101%, -101%); }
+[data-anim-arrow="diagonal"] a:is(:hover, :focus-visible) .entra { transform: none; }
+[data-anim-arrow="nudge-right"] a:is(:hover, :focus-visible) .sale { transform: translateX(6px); }
+[data-anim-arrow="rotate-45"] a:is(:hover, :focus-visible) .sale { transform: rotate(45deg); }
+/* Textos y portadas al hacer scroll */
+[data-anim-reveal="fade-up"] [data-sube] { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+[data-anim-reveal="fade-up"] [data-sube].visto { opacity: 1; transform: none; }
+[data-media] { --p: 0; --amp: 45px; }
+[data-anim-media="parallax"] [data-media] > * { height: calc(100% + var(--amp) * 2); margin-top: calc(var(--amp) * -1); transform: translateY(calc(var(--p) * var(--amp))); }
+[data-anim-media="scale-in"] [data-media] > * { transform: scale(calc(1 + var(--p) * .15)); }
+/* Títulos: cada letra espera su turno según --i. Al salir de pantalla vuelven a su inicio sin transición */
+.titulo { position: relative; }
+.palabra { display: inline-block; white-space: nowrap; }
+.palabra > span { display: inline-block; }
+[data-anim-titulo="letras"] .palabra { overflow-y: clip; padding-block: .14em .24em; margin-block: -.14em -.24em; }
+[data-anim-titulo="letras"] .palabra > span { transform: translateY(125%) rotate(8deg); transform-origin: 0 100%; }
+[data-anim-titulo="letras"] .visto .palabra > span { transform: none; transition: transform .8s var(--ease) calc(var(--i) * 32ms + .1s); }
+[data-anim-titulo="barrido"] .palabra { position: relative; clip-path: inset(-.14em 100% -.2em 0); }
+[data-anim-titulo="barrido"] .palabra::after { content: ""; position: absolute; inset: -.05em 0; background: var(--senal); }
+[data-anim-titulo="barrido"] .visto .palabra { clip-path: inset(-.14em -.05em -.2em 0); transition: clip-path .5s var(--ease) .1s; }
+[data-anim-titulo="barrido"] .visto .palabra::after { transform: scaleX(0); transform-origin: 100%; transition: transform .6s var(--ease) .55s; }
+/* Punto del nombre */
+[data-anim-punto="stamp"] .hero h1 i { animation: sello .55s cubic-bezier(.3, 1.4, .5, 1) 1s both; }
+[data-anim-punto="fade"] .hero h1 i { animation: entrar .8s ease-out .3s both; }
+@keyframes sello { from { opacity: 0; transform: translateY(-.35em) scale(1.5); } }

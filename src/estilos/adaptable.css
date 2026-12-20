@@ -1,0 +1,13 @@
+@media (max-width: 767px) {
+  .dos, .fila, .logros li, .detalle-datos { grid-template-columns: minmax(0, 1fr); }
+  .certificados li { grid-template-columns: 1fr auto; }
+  .certificados h3 { grid-column: 1 / -1; }
+  .siguiente { grid-template-columns: 1fr auto; }
+  .siguiente > span:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .palabra, .palabra > span { transform: none !important; clip-path: none !important; }
+  .palabra::after { display: none; }
+  [data-sube] { opacity: 1 !important; transform: none !important; }
+}

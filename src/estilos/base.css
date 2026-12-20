@@ -1,0 +1,19 @@
+*, ::before, ::after { box-sizing: border-box; }
+::selection { background: var(--verde); color: #fff; }
+/* Al llegar desde el menú, la etiqueta de la sección queda justo bajo la cabecera, sin restos de la anterior */
+section[id] { scroll-margin-top: calc(var(--barra) + 2rem - var(--espacio-sec)); }
+#proyectos:has(.escena) { margin-top: var(--espacio-sec); }
+#proyectos:has(.escena), #contacto { scroll-margin-top: var(--barra); }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 400 var(--fs-cuerpo)/1.5 "Geist Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: 1.5rem; line-height: 1.15; }
+svg, img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.saltar { position: fixed; z-index: 30; left: 1rem; top: -5rem; padding: .7rem 1rem; background: #fff; color: #000; }
+.saltar:focus { top: 1rem; }
+.pagina { animation: entrar .25s ease-out; }
+@keyframes entrar { from { opacity: 0; } }

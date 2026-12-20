@@ -1,0 +1,25 @@
+/* Cabecera: grande y transparente sobre el hero; después, barra clara y compacta con hamburguesa */
+.cabecera { --texto-2: rgb(255 255 255 / .78); --dur: 1s; --suave: cubic-bezier(.22, 1, .36, 1); position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--cab); padding: 0 var(--lado); background: var(--negro); color: #fff; transition: height var(--dur) var(--suave), background-color var(--dur) var(--suave), color var(--dur) var(--suave); }
+.sobre-hero { background: rgb(244 244 242 / 0); }
+.logo { flex: none; font: 800 55px/.85 "JC", sans-serif; letter-spacing: -.04em; transform-origin: 0 50%; transition: transform var(--dur) var(--suave); }
+.logo i { font-style: normal; color: var(--verde-vivo); transition: color var(--t-hover); }
+.logo:hover i { color: inherit; }
+.links-desk { display: flex; justify-content: space-between; width: 64%; margin-right: -14px; transition: opacity .3s, transform var(--dur) var(--suave), visibility 0s; }
+.nl { position: relative; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
+.nl-base, .nl .wipe > span { display: flex; gap: 7px; padding: 9px 14px; }
+.ix { color: var(--texto-2); }
+.burger { position: absolute; right: calc(var(--lado) - 13px); top: 50%; width: 52px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .4s .15s, transform var(--dur) var(--suave) .1s, visibility 0s; }
+.burger span { position: absolute; left: 13px; top: 21px; width: 26px; height: 2px; background: currentColor; transform: translateY(-4px); transition: transform .5s var(--suave), background-color var(--t-hover); }
+.burger span + span { transform: translateY(4px); }
+.burger:hover span { background: var(--verde); }
+.compacta { height: var(--barra); background: rgb(244 244 242 / .976); color: var(--texto); }
+.compacta .logo { transform: scale(.56); }
+.compacta .logo i { color: var(--verde); }
+.compacta .links-desk, .abierta .links-desk { opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .4s var(--suave), visibility 0s .25s; }
+.compacta .burger, .abierta .burger { opacity: 1; visibility: visible; transform: none; }
+.abierta { background: transparent; color: #fff; }
+.abierta .logo i { color: var(--verde-vivo); }
+.abierta .burger span { transform: rotate(45deg); }
+.abierta .burger span + span { transform: rotate(-45deg); }
+.abierta .burger:hover span { background: currentColor; }
+@media (max-width: 1099px) { .links-desk { display: none; } .burger { opacity: 1; visibility: visible; transform: none; } }

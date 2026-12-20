@@ -1,0 +1,14 @@
+/* Solo los tres caracteres de "JC.", tomados de Mona Sans condensada */
+@font-face { font-family: "JC"; src: url("../recursos/fuentes/jc.woff2?no-inline") format("woff2"); font-weight: 800; font-display: block; }
+:root {
+  --bg: #f4f4f2; --texto: #111; --texto-2: #5a5a5a; --linea: #d2d2ce;
+  --negro: #0e0e0e; --marron: #24140b; --verde: #06402b; --verde-vivo: #0b5f41; /* el vivo, solo para los puntos sobre negro */
+  --senal: var(--verde); /* acentos y hover */
+  --radio: 6px; --ease: cubic-bezier(.2, .8, .2, 1); --t-hover: .35s; --t-menu: .45s;
+  --cab: 78px; --barra: 52px; /* alto de la cabecera sobre el hero y ya compacta */
+  --fs-hero: clamp(3.2rem, 17vw, 20rem);
+  --fs-h2: clamp(2.5rem, 6vw, 5rem);
+  --fs-cuerpo: clamp(1rem, 1.1vw, 1.12rem);
+  --espacio-sec: clamp(5rem, 11vw, 10rem);
+  --lado: max(4vw, 20px);
+}

@@ -1,0 +1,21 @@
+/* Habilidades y experiencia */
+/* Al señalar una fila se llena con el color contrario y sobresale un poco a los lados */
+.fila, .logros li, .certificados li { transition: background-color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease); }
+@media (hover: hover) {
+  .fila:hover, .logros li:hover, .certificados li:hover { --texto-2: #fff; color: #fff; background: var(--senal); box-shadow: -1.1rem 0 var(--senal), 1.1rem 0 var(--senal); }
+  .logros li:hover { --senal: var(--marron); }
+  .siguiente:hover { background: var(--senal); color: #fff; }
+  .lista a:hover .lista-foto { outline: 6px solid var(--verde); }
+}
+.fila { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 1rem 2rem; padding: 1.8rem 0; border-top: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 1px solid var(--linea); }
+.fila h3 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
+.tags { margin-top: .7rem; }
+.cargo { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 2.5rem; }
+.logros li { display: grid; grid-template-columns: 1fr 2.4fr; gap: .5rem 2rem; padding: 1.3rem 0; border-top: 1px solid var(--linea); }
+.estudio { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; margin: -1rem 0 2.5rem; font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.25; letter-spacing: -.015em; }
+
+.certificados { margin-bottom: 2rem; border-bottom: 1px solid var(--linea); }
+.certificados li { display: grid; grid-template-columns: 2.4fr 1fr 1.4fr; gap: .3rem 2rem; align-items: baseline; padding: 1.3rem 0; border-top: 1px solid var(--linea); }
+.certificados span { color: var(--texto-2); }
+.certificados span:last-child { text-align: right; }

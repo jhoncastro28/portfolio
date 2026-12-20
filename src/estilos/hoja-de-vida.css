@@ -1,0 +1,21 @@
+/* Vista previa de la hoja de vida */
+.ver-cv { border: 0; border-radius: 0; background-color: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cv { font-size: 1rem; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: none; color: #fff; overflow: hidden; }
+.cv[open] { display: flex; flex-direction: column; animation: entrar .3s ease-out; }
+.cv::backdrop { background: var(--negro); }
+.cv-barra { display: flex; align-items: center; gap: .6rem; padding: .6rem var(--lado); background: var(--negro); }
+.cv-barra h2 { margin-right: auto; font-size: 1.15rem; }
+@media (max-width: 599px) { .cv-barra h2 { font-size: 0; } }
+.cv-barra a { padding: .7rem 1.1rem; font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background-color var(--t-hover), color var(--t-hover); }
+.cv-barra a:is(:hover, :focus-visible) { background: var(--verde); color: #fff; }
+.cv-descargar { background: #fff; color: #000; }
+.cv-cerrar { position: relative; flex: none; width: 44px; height: 44px; margin-right: -9px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: background-color var(--t-hover); }
+.cv-cerrar:is(:hover, :focus-visible) { background: var(--verde); }
+.cv-cerrar span { position: absolute; left: 9px; top: 21px; width: 26px; height: 2px; background: currentColor; transform: rotate(45deg); }
+.cv-cerrar span + span { transform: rotate(-45deg); }
+.cv-hoja { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem var(--lado) 3rem; }
+.cv-hoja:focus-visible { outline-offset: -3px; }
+.cv-hoja img { width: min(100%, 860px); height: auto; margin: 0 auto; background: #fff; }
+@media (max-width: 599px) { .cv-barra a { padding-inline: .9rem; } .cv-hoja { padding-inline: 10px; } }
+
+@media (max-width: 374px) { .cv-barra { gap: .2rem; } .cv-barra a { padding-inline: .5rem; font-size: .875rem; } }

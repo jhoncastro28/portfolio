@@ -1,0 +1,27 @@
+/* Anillo */
+.cab-sec { padding: var(--espacio-sec) var(--lado) 2rem; }
+.escena { position: relative; }
+.estante { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); overflow: clip; isolation: isolate; perspective: 1400px; user-select: none; }
+.cab-fija { position: absolute; z-index: 3500; left: var(--lado); top: 2rem; pointer-events: none; }
+.carta { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; }
+.carta > * { pointer-events: none; }
+.carta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--verde); transition: box-shadow var(--t-hover) var(--ease); }
+.carta:hover::after { box-shadow: inset 0 0 0 5px var(--verde); }
+.carta:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; }
+.dial { position: absolute; z-index: 3000; left: var(--lado); top: 50%; pointer-events: none; }
+.dial i { position: absolute; height: 1px; background: var(--texto); }
+.dial p { position: absolute; left: 56px; width: max-content; max-width: 24vw; translate: 0 -.65em; line-height: 1.3; }
+.dial b { display: block; font-size: 1.25rem; font-weight: 500; letter-spacing: -.03em; }
+.dial small { color: var(--texto-2); font-size: .875rem; }
+.boton-sonido { position: absolute; z-index: 3000; right: var(--lado); top: 50%; translate: 0 -50%; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; margin-right: -.9rem; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: .01em; text-transform: uppercase; cursor: pointer; transition: background-color var(--t-hover), color var(--t-hover); }
+.boton-sonido:is(:hover, :focus-visible) { background: var(--verde); color: #fff; }
+.boton-sonido svg { width: 16px; height: 16px; overflow: visible; }
+.desenfoque { position: absolute; z-index: 2500; inset: auto 0 0; height: 64px; background: rgb(244 244 242 / .4); backdrop-filter: blur(24px); pointer-events: none; }
+@media (max-width: 1099px) { .boton-sonido { right: auto; left: var(--lado); top: auto; bottom: 12px; translate: none; margin: 0 0 0 -.9rem; } }
+@media (max-width: 599px) { .dial p { max-width: 30vw; } .dial b { font-size: 1rem; } }
+.lista { display: grid; gap: 2.5rem; padding: 0 var(--lado); }
+.lista-foto { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radio); }
+.lista-pie { display: flex; justify-content: space-between; gap: 1rem; padding-top: .7rem; }
+.lista-pie b { font-weight: 500; }
+.lista-pie span { color: var(--texto-2); text-align: right; }
+@media (min-width: 768px) { .lista { grid-template-columns: 1fr 1fr; } }

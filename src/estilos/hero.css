@@ -1,0 +1,13 @@
+/* Hero: se queda quieto y la cortina lo tapa */
+.cortina { position: relative; z-index: 2; background: var(--bg); }
+.hero { position: sticky; z-index: 1; top: 0; min-height: 100svh; display: flex; flex-direction: column; padding: var(--cab) var(--lado) 2.5vw; overflow: clip; background: var(--negro); color: #fff; }
+.tejido { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-texto, .hero h1 { position: relative; }
+/* Centrado entre la cabecera y el nombre; el relleno compensa el aire sobre las letras */
+.hero-texto { margin-block: auto; padding-top: calc(var(--fs-hero) * .12); max-width: 35rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35; }
+.redes { display: flex; gap: 1.5rem; margin-bottom: .9rem; font-size: 1rem; }
+.redes a { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .6rem; margin-left: -.6rem; transition: background-color var(--t-hover); }
+.redes a:is(:hover, :focus-visible) { background: var(--senal); }
+.redes svg { width: 18px; height: 18px; flex: none; }
+.hero h1 { font-size: var(--fs-hero); line-height: .9; letter-spacing: -.061em; white-space: nowrap; margin-left: -.05em; }
+.hero h1 i { display: inline-block; width: .13em; height: .13em; border-radius: 50%; background: var(--verde-vivo); margin-left: .07em; }

@@ -4,14 +4,44 @@ Sitio personal hecho con React, TypeScript y Vite.
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev      # servidor local
+npm run build    # revisa los tipos y compila en dist/
+npm run preview  # sirve lo compilado
 ```
 
-- Textos y proyectos: `src/datos.ts`
-- Animaciones que se pueden rotar: `src/animaciones.ts`
-- Hoja de vida: `public/Jhon-Castro-CV.pdf` y su vista previa `Jhon-Castro-CV.webp` (si cambia el PDF, hay que volver a exportar la imagen)
-- Ajustes del anillo de proyectos (tono, velocidad, perspectiva): `AJUSTES` en `src/componentes/Anillo.tsx`
+## Estructura
+
+```
+public/               Archivos que se sirven tal cual: hoja de vida, favicon y cabeceras de seguridad
+src/
+  main.tsx            Arranque
+  rutas.tsx           Qué página responde a cada dirección
+  config/             Animaciones activas en el sitio
+  datos/              Textos, proyectos, experiencia y contacto
+  hooks/              Lógica de React reutilizable
+  estilos/            CSS por partes; index.css define el orden
+  recursos/           Fuentes propias
+  componentes/
+    anillo/           Anillo 3D de proyectos: movimiento, sonido y lista alternativa
+    comunes/          Piezas pequeñas: títulos, etiquetas, botones, redes
+    hoja-de-vida/     Vista previa y descarga
+    marco/            Cabecera, menú y pie
+    portada/          Imagen o ilustración de cada proyecto
+  paginas/
+    inicio/           Página principal, con un archivo por sección
+    detalle/          Página de cada proyecto
+    no-encontrado/    Dirección que no existe
+```
+
+`@/` es un atajo a `src/` en los imports.
+
+## Cambios frecuentes
+
+- Agregar un proyecto: `src/datos/proyectos.ts`
+- Cambiar colores o tamaños: `src/estilos/variables.css`
+- Rotar animaciones: `src/config/animaciones.ts`
+- Ajustar el anillo (tono, velocidad, perspectiva): `src/componentes/anillo/ajustes.ts`
+- Actualizar la hoja de vida: reemplazar `public/Jhon-Castro-CV.pdf` y volver a exportar su vista previa, `Jhon-Castro-CV.webp`
 
 ## Créditos
 

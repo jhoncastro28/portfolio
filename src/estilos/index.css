@@ -1,0 +1,14 @@
+/* El orden importa: lo de abajo puede ajustar lo de arriba. */
+@import "./variables.css";
+@import "./base.css";
+@import "./cabecera.css";
+@import "./menu.css";
+@import "./animaciones.css";
+@import "./hero.css";
+@import "./hoja-de-vida.css";
+@import "./secciones.css";
+@import "./anillo.css";
+@import "./filas.css";
+@import "./cierre.css";
+@import "./detalle.css";
+@import "./adaptable.css";
