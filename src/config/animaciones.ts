@@ -7,6 +7,7 @@
  *   titulo  títulos grandes        "letras" | "barrido" | "none"
  *   media   portadas grandes       "parallax" | "scale-in" | "none"
  *   foto    retrato de la portada  "emerge" | "fade" | "none"
+ *   malla   líneas sobre el retrato "cursor" | "none"
  *   punto   punto verde del nombre "stamp" | "fade" | "none"
  */
 interface Animaciones {
@@ -17,6 +18,7 @@ interface Animaciones {
   titulo: "letras" | "barrido" | "none";
   media: "parallax" | "scale-in" | "none";
   foto: "emerge" | "fade" | "none";
+  malla: "cursor" | "none";
   punto: "stamp" | "fade" | "none";
 }
 
@@ -28,6 +30,7 @@ export const ANIM: Animaciones = {
   titulo: "letras",
   media: "parallax",
   foto: "emerge",
+  malla: "cursor",
   punto: "stamp",
 };
 

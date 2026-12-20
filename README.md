@@ -26,6 +26,7 @@ src/
     comunes/          Piezas pequeñas: títulos, etiquetas, botones, redes
     hoja-de-vida/     Vista previa y descarga
     marco/            Cabecera, menú y pie
+    retrato/          Foto de la portada y su malla interactiva
     portada/          Imagen o ilustración de cada proyecto
   paginas/
     inicio/           Página principal, con un archivo por sección
@@ -45,4 +46,4 @@ src/
 
 ## Créditos
 
-El anillo 3D de proyectos adapta el movimiento y el sonido de la plantilla de Framer **Theo Nolan**, diseñada por Astro.
+El anillo 3D de proyectos adapta el movimiento y el sonido de la plantilla de Framer **Theo Nolan**, diseñada por Astro. La malla sobre el retrato es una implementación propia inspirada en la portada de **Spector** (spector.framer.website).

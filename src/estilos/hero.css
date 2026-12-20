@@ -8,6 +8,10 @@
   position: absolute; right: 0; top: 0; width: 48%; height: 100%; object-position: 52% 0; pointer-events: none;
   -webkit-mask: var(--lados), var(--alto); -webkit-mask-composite: source-in; mask: var(--lados), var(--alto); mask-composite: intersect;
 }
+/* Malla: cubre toda la portada, por debajo de los textos */
+.hero-malla { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; animation: entrar 1s ease-out 1.6s both; }
+.hero-palabra { pointer-events: none; position: absolute; left: 0; top: 0; font-size: .8rem; font-weight: 600; letter-spacing: .04em; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+.hero-palabra.visible { opacity: 1; }
 .hero-texto, .hero h1 { position: relative; }
 /* Centrado entre la cabecera y el nombre; el relleno compensa el aire sobre las letras */
 .hero-texto { margin-block: auto; padding-top: calc(var(--fs-hero) * .12); max-width: 35rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35; }
