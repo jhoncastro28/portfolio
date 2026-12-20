@@ -6,7 +6,7 @@
   --senal: var(--verde); /* acentos y hover */
   --radio: 6px; --ease: cubic-bezier(.2, .8, .2, 1); --t-hover: .35s; --t-menu: .45s;
   --cab: 78px; --barra: 52px; /* alto de la cabecera sobre el hero y ya compacta */
-  --fs-hero: clamp(3.2rem, 17vw, 20rem);
+  --fs-hero: clamp(2.8rem, 14.5vw, 17rem);
   --fs-h2: clamp(2.5rem, 6vw, 5rem);
   --fs-cuerpo: clamp(1rem, 1.1vw, 1.12rem);
   --espacio-sec: clamp(5rem, 11vw, 10rem);

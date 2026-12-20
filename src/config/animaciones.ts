@@ -6,6 +6,7 @@
  *   reveal  textos al hacer scroll "slide-up" | "fade-up" | "none"
  *   titulo  títulos grandes        "letras" | "barrido" | "none"
  *   media   portadas grandes       "parallax" | "scale-in" | "none"
+ *   foto    retrato de la portada  "emerge" | "fade" | "none"
  *   punto   punto verde del nombre "stamp" | "fade" | "none"
  */
 interface Animaciones {
@@ -15,6 +16,7 @@ interface Animaciones {
   reveal: "slide-up" | "fade-up" | "none";
   titulo: "letras" | "barrido" | "none";
   media: "parallax" | "scale-in" | "none";
+  foto: "emerge" | "fade" | "none";
   punto: "stamp" | "fade" | "none";
 }
 
@@ -25,6 +27,7 @@ export const ANIM: Animaciones = {
   reveal: "slide-up",
   titulo: "letras",
   media: "parallax",
+  foto: "emerge",
   punto: "stamp",
 };
 

@@ -1,7 +1,13 @@
 /* Hero: se queda quieto y la cortina lo tapa */
 .cortina { position: relative; z-index: 2; background: var(--bg); }
 .hero { position: sticky; z-index: 1; top: 0; min-height: 100svh; display: flex; flex-direction: column; padding: var(--cab) var(--lado) 2.5vw; overflow: clip; background: var(--negro); color: #fff; }
-.tejido { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Retrato: ocupa casi la mitad derecha, de arriba a abajo. Se funde con el negro a la izquierda, y se oscurece bajo el menú y el nombre */
+.hero-foto {
+  --lados: linear-gradient(to right, transparent, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .55) 20%, rgb(0 0 0 / .9) 32%, #000 40%);
+  --alto: linear-gradient(to top, rgb(0 0 0 / .25), rgb(0 0 0 / .42) calc(var(--fs-hero) * .9), #000 calc(var(--fs-hero) * 1.5), #000 calc(100% - var(--cab) * 1.4), rgb(0 0 0 / .55) calc(100% - var(--cab) * .8));
+  position: absolute; right: 0; top: 0; width: 48%; height: 100%; object-position: 52% 0; pointer-events: none;
+  -webkit-mask: var(--lados), var(--alto); -webkit-mask-composite: source-in; mask: var(--lados), var(--alto); mask-composite: intersect;
+}
 .hero-texto, .hero h1 { position: relative; }
 /* Centrado entre la cabecera y el nombre; el relleno compensa el aire sobre las letras */
 .hero-texto { margin-block: auto; padding-top: calc(var(--fs-hero) * .12); max-width: 35rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35; }
@@ -9,5 +15,18 @@
 .redes a { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .6rem; margin-left: -.6rem; transition: background-color var(--t-hover); }
 .redes a:is(:hover, :focus-visible) { background: var(--senal); }
 .redes svg { width: 18px; height: 18px; flex: none; }
-.hero h1 { font-size: var(--fs-hero); line-height: .9; letter-spacing: -.061em; white-space: nowrap; margin-left: -.05em; }
-.hero h1 i { display: inline-block; width: .13em; height: .13em; border-radius: 50%; background: var(--verde-vivo); margin-left: .07em; }
+.hero h1 { font-size: var(--fs-hero); line-height: .9; letter-spacing: -.061em; white-space: nowrap; align-self: center; }
+.hero h1 i { display: inline-block; width: .13em; height: .13em; border-radius: 50%; background: var(--verde-vivo); margin-left: .07em; transition: background-color var(--t-hover); }
+.hero h1:hover i { background: var(--marron); }
+/* Pantallas verticales: la foto va a todo el ancho y los enlaces bajan, centrados, junto al nombre */
+@media (max-aspect-ratio: 1/1) {
+  .hero { padding-bottom: 10svh; }
+  .hero-foto {
+    --lados: linear-gradient(#000, #000);
+    --alto: linear-gradient(transparent, #000 14%, #000 60%, rgb(0 0 0 / .3) 82%, transparent);
+    top: calc(var(--cab) / 2); width: 100%; height: 66svh;
+  }
+  .hero-texto { align-self: center; margin-block: auto 1.6rem; text-align: center; }
+  .hero .redes { justify-content: center; }
+  .hero .redes a { margin-left: 0; }
+}
