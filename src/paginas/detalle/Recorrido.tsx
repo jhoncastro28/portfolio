@@ -18,7 +18,7 @@ export function Recorrido({ tramos, nombre }: { tramos: Tramo[]; nombre: string 
           <div className="tramo-cab" data-sube="17">
             <h3>{t.titulo}</h3>
             {t.intro && <p>{t.intro}</p>}
-            {t.capturas.length > 1 && <span className="deslizar" aria-hidden="true">{t.capturas.length} capturas · desliza <span>→</span></span>}
+            {t.capturas.length > 1 && <span className="deslizar" aria-hidden="true">Desliza <span>→</span></span>}
           </div>
           <div className="capturas">
             {t.capturas.map((c, j) => {
