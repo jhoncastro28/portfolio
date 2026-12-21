@@ -14,6 +14,8 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const lineas = [...e.querySelectorAll<HTMLElement>(".dial i")];
   const [nombre, categoria] = e.querySelectorAll<HTMLElement>(".dial b, .dial small");
   const n = cartas.length, rectos = cartas.map(() => 0);
+  // Último valor escrito por tarjeta: solo se toca el estilo cuando cambia, para no recalcular de más
+  const previos = cartas.map(() => ({ z: "", o: "", pe: "" }));
   const telon = e.closest(".telon");
   const corte = new AbortController();
   const { signal } = corte;
@@ -66,21 +68,23 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
       const recta = f > 0.001 ? ` translate3d(${cw / 2}px,${ch / 2}px,0) rotateX(${-alfa * f}deg) rotateY(${-beta * f}deg) translate3d(${-cw / 2}px,${-ch / 2}px,0)` : "";
       const cerca = acotar((Math.cos(th) + 0.15) / 0.45, 0, 1);
       const s = c.style;
-      s.width = `${cw}px`;
-      s.height = `${ch}px`;
-      s.transform = `translate3d(${ox}px,${oy}px,0) rotateY(${beta}deg) rotateX(${alfa}deg) translate3d(${x - cw / 2}px,${y - ch / 2}px,0)${recta}`;
-      s.zIndex = String(10 + Math.round(1000 + z) + (f > 0.01 ? 2000 : 0));
-      s.opacity = String(1 - p * (1 - cerca));
-      s.pointerEvents = cerca > 0.15 || p < 0.5 ? "auto" : "none";
-      s.borderRadius = `${Math.round((cfg.esquinas / 100) * Math.min(cw, ch) * 0.1)}px`;
+      // El tamaño se da con scale y no con width/height: así el navegador solo mueve capas ya pintadas
+      s.transform = `translate3d(${ox}px,${oy}px,0) rotateY(${beta}deg) rotateX(${alfa}deg) translate3d(${x - cw / 2}px,${y - ch / 2}px,0)${recta} scale(${escala})`;
+      const ant = previos[i];
+      const zi = String(10 + Math.round(1000 + z) + (f > 0.01 ? 2000 : 0));
+      const op = (1 - p * (1 - cerca)).toFixed(3);
+      const pe = cerca > 0.15 || p < 0.5 ? "auto" : "none";
+      if (zi !== ant.z) s.zIndex = ant.z = zi;
+      if (op !== ant.o) s.opacity = ant.o = op;
+      if (pe !== ant.pe) s.pointerEvents = ant.pe = pe;
     });
 
     const lugar = giro + n / 4, fraccion = lugar - Math.floor(lugar);
     lineas.forEach((l, k) => {
       const dx = k - (LINEAS - 1) / 2 - fraccion, t = Math.min(1, Math.abs(dx) / ((LINEAS - 1) / 2 + 0.5));
-      l.style.transform = `translateY(${dx * ENTRE_LINEAS}px)`;
-      l.style.width = `${Math.round(LINEA_MAX * (1 - 0.7 * t))}px`;
-      l.style.opacity = String(Math.max(0, 1 - t * t));
+      // El largo va en scaleX: cambiar el ancho obligaría a recalcular el diseño en cada cuadro
+      l.style.transform = `translateY(${dx * ENTRE_LINEAS}px) scaleX(${(1 - 0.7 * t).toFixed(3)})`;
+      l.style.opacity = Math.max(0, 1 - t * t).toFixed(3);
     });
     const actual = modulo(Math.round(lugar), n) % proyectos.length;
     if (actual !== frente) {
@@ -116,6 +120,13 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
     }, { signal });
     c.addEventListener("blur", () => { conTeclado = false; if (sobre === i) sobre = -1; }, { signal });
   });
+  // Medidas fijas: la escala de cada cuadro las agranda o achica sin volver a calcular el diseño
+  cartas.forEach((c) => {
+    c.style.width = `${AJUSTES.ancho}px`;
+    c.style.height = `${AJUSTES.alto}px`;
+    c.style.borderRadius = `${Math.round((AJUSTES.esquinas / 100) * Math.min(AJUSTES.ancho, AJUSTES.alto) * 0.1)}px`;
+  });
+  lineas.forEach((l) => { l.style.width = `${LINEA_MAX}px`; });
   addEventListener("scroll", leerScroll, { passive: true, signal });
   addEventListener("resize", medir, { signal });
   const tamano = new ResizeObserver(medir); // lo de arriba también mueve la escena

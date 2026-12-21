@@ -5,7 +5,8 @@ interface Props { proyecto: Proyecto; prioridad?: boolean; formato?: "vertical" 
 
 export function Portada({ proyecto, prioridad = false, formato = "vertical" }: Props) {
   if (proyecto.imagen) {
-    return <img src={proyecto.imagen} alt="" width="800" height="1000" loading={prioridad ? "eager" : "lazy"} />;
+    // En el anillo todas cargan desde el inicio, para no decodificar imágenes mientras gira
+    return <img src={proyecto.imagen} alt="" width="800" height="500" decoding="async" loading={prioridad || formato === "tarjeta" ? "eager" : "lazy"} />;
   }
   return (
     <svg viewBox={formato === "tarjeta" ? "0 50 400 400" : "0 0 400 500"} preserveAspectRatio={formato === "vertical" ? "xMidYMid slice" : "xMidYMid meet"} aria-hidden="true">
