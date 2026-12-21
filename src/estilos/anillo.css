@@ -3,6 +3,8 @@
 .escena { position: relative; }
 .estante { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); overflow: clip; isolation: isolate; perspective: 1400px; user-select: none; }
 .cab-fija { position: absolute; z-index: 3500; left: var(--lado); top: 2rem; pointer-events: none; }
+/* Pista para abrir los proyectos */
+.pista { display: flex; align-items: center; gap: .45rem; margin-top: .55rem; color: var(--texto-2); font-size: .95rem; }
 .carta { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .carta > * { pointer-events: none; }
 /* El borde al señalar solo existe con mouse: en el celular sería trabajo extra en cada cuadro del giro */
