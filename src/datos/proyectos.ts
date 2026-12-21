@@ -223,6 +223,7 @@ export const proyectos: Proyecto[] = [
     vitrina: [du("bienvenida"), du("feed-del-creador"), du("detalle-del-evento")],
     resumen: "Aplicación para descubrir y publicar eventos culturales en Boyacá, con mapa, filtros y favoritos.",
     nota: "Fue un trabajo en conjunto con estudiantes de Diseño Gráfico de la Universidad de Boyacá. Ellos hicieron la identidad, los insumos y los mockups, y yo programé el prototipo a partir de sus diseños.",
+    credito: { antes: "Si quieres ver más del trabajo del diseñador, está en su ", enlace: "Behance", url: "https://www.behance.net/bassdesigner" },
     aporte: "Programé el prototipo completo: las pantallas, la navegación, el registro por tipo de cuenta, el mapa del departamento, la publicación de eventos y el panel de administración.",
     rol: "Desarrollador del prototipo, con un equipo de Diseño Gráfico",
     stack: ["React Native", "Expo", "TypeScript", "React Navigation", "react-native-svg"],

@@ -81,6 +81,7 @@ export function Detalle() {
         <div className="detalle-datos">
           <div>
             <h2>Qué es</h2><p>{p.resumen}</p>{p.nota && <p>{p.nota}</p>}
+            {p.credito && <p className="credito">{p.credito.antes}<a className="sub-linea" href={p.credito.url} target="_blank" rel="noreferrer">{p.credito.enlace} ↗</a></p>}
             <h2>Qué hice</h2><p>{p.aporte}</p>
           </div>
           <dl>

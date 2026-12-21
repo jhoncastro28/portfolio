@@ -35,6 +35,8 @@ export interface Proyecto {
   rol: string;
   stack: string[];
   nota?: string;
+  /** Enlace al trabajo de quien colaboró, mostrado después de la nota. */
+  credito?: { antes: string; enlace: string; url: string };
   /** Cifras que resumen un resultado verificable. */
   cifras?: { valor: string; texto: string }[];
   /** Cómo funciona, paso a paso. */
