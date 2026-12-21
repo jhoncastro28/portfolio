@@ -54,9 +54,16 @@ export function Detalle() {
   partes.push({
     id: "codigo", contenido: <>
       <Etiqueta>Código</Etiqueta>
-      <Titulo texto={p.enlaces.length > 1 ? "Los repositorios" : "El repositorio"} />
-      <p className="apoyo codigo-intro">El código está tal como quedó en GitHub, con su README para correrlo en local.</p>
+      <Titulo texto={p.demo ? "Pruébalo" : p.enlaces.length > 1 ? "Los repositorios" : "El repositorio"} />
+      <p className="apoyo codigo-intro">{p.demo ? "Está publicado para usarlo desde el navegador. " : ""}El código está tal como quedó en GitHub, con su README para correrlo en local.</p>
       <ul className="repos">
+        {p.demo && (
+          <li>
+            <a href={p.demo} target="_blank" rel="noreferrer">
+              <b>Probar en vivo</b><span className="repo-detalle">La app publicada, lista para usar</span><span className="repo-ruta">{ruta(p.demo)}</span><Flecha />
+            </a>
+          </li>
+        )}
         {p.enlaces.map((e) => (
           <li key={e.url}>
             <a href={e.url} target="_blank" rel="noreferrer">
@@ -87,6 +94,7 @@ export function Detalle() {
           <dl>
             <dt>Rol</dt><dd>{p.rol}</dd>
             <dt>Tecnologías</dt><dd>{p.stack.join(" · ")}</dd>
+            {p.demo && <><dt>En vivo</dt><dd><a className="sub-linea" href={p.demo} target="_blank" rel="noreferrer">Probar en vivo ↗</a></dd></>}
             <dt>Código</dt>{p.enlaces.map((e) => <dd key={e.url}><a className="sub-linea" href={e.url} target="_blank" rel="noreferrer">{e.texto} ↗</a></dd>)}
           </dl>
         </div>

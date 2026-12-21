@@ -319,6 +319,7 @@ export const proyectos: Proyecto[] = [
       { titulo: "Estado en un hook", texto: "Un hook propio maneja el avance de la simulación, la pausa, el reinicio y la velocidad." },
     ],
     enlaces: [{ texto: "Ver en GitHub", url: "https://github.com/jhoncastro28/process-scheduler-simulator", detalle: "React, TypeScript y Tailwind" }],
+    demo: "https://planificador-procesos.jhonmancipe04.workers.dev",
   },
   {
     slug: "colas", nombre: "Teoría de colas", categoria: "Investigación de operaciones", anio: "2025", portada: "cola", color: "#e58aa0", imagen: "/img/colas/portada.webp",
@@ -352,6 +353,7 @@ export const proyectos: Proyecto[] = [
       { titulo: "Probado", texto: "Los scripts de Python tienen pruebas unitarias y un periodo de calentamiento configurable para no sesgar los promedios." },
     ],
     enlaces: [{ texto: "Ver en GitHub", url: "https://github.com/jdCarrillo15/Proyecto-IO-modelos-de-colas", detalle: "Aplicación web y scripts en Python" }],
+    demo: "https://simulador-colas.jhonmancipe04.workers.dev",
   },
   {
     slug: "datos-sinteticos", nombre: "Datos sintéticos", categoria: "Redes generativas", anio: "2025", portada: "distribuciones", color: "#3f6f7d", imagen: "/img/datos-sinteticos/portada.webp",

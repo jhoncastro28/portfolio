@@ -45,4 +45,6 @@ export interface Proyecto {
   /** Decisiones técnicas que vale la pena contar. */
   tecnica?: { titulo: string; texto: string }[];
   enlaces: { texto: string; url: string; detalle?: string }[];
+  /** Dirección donde se puede usar el proyecto publicado. */
+  demo?: string;
 }
