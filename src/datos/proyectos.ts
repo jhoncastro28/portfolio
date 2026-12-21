@@ -225,7 +225,7 @@ export const proyectos: Proyecto[] = [
     nota: "Fue un trabajo en conjunto con estudiantes de Diseño Gráfico de la Universidad de Boyacá. Ellos hicieron la identidad, los insumos y los mockups, y yo programé el prototipo a partir de sus diseños.",
     credito: { antes: "Si quieres ver más del trabajo del diseñador, está en su ", enlace: "Behance", url: "https://www.behance.net/bassdesigner" },
     aporte: "Programé el prototipo completo: las pantallas, la navegación, el registro por tipo de cuenta, el mapa del departamento, la publicación de eventos y el panel de administración.",
-    rol: "Desarrollador del prototipo, con un equipo de Diseño Gráfico",
+    rol: "Desarrollador del prototipo",
     stack: ["React Native", "Expo", "TypeScript", "React Navigation", "react-native-svg"],
     cifras: [
       { valor: "3", texto: "tipos de cuenta: público, creador y administrador" },
