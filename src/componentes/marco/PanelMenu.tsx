@@ -19,7 +19,7 @@ export function PanelMenu({ abierto, cerrar }: { abierto: boolean; cerrar: () =>
 
   return (
     <div id="panel" className={`panel ${abierto ? "visible" : ""}`} inert={!abierto}>
-      <p className="panel-frase">Ingeniero de Sistemas y Computación, de Tunja.</p>
+      <p className="panel-frase">Ingeniero de Sistemas y Computación.</p>
       <nav className="panel-enlaces" aria-label="Menú">
         {enlaces.map(([t, a], i) => <Link key={a} to={a} onClick={cerrar} style={{ "--i": i } as React.CSSProperties}><i aria-hidden="true">{indice(i)}</i><span>{t}</span></Link>)}
       </nav>

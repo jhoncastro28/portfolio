@@ -17,8 +17,8 @@ export function Inicio() {
       <div className="cortina">
         <SobreMi />
         <Proyectos />
-        <Habilidades />
         <Experiencia />
+        <Habilidades />
         <div className="telon oscuro">
           <Formacion />
           <Certificaciones />

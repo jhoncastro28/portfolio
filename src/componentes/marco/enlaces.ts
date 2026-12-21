@@ -1,8 +1,8 @@
 /** Enlaces del menú: texto y destino. */
 export const enlaces = [
   ["Proyectos", "/#proyectos"],
-  ["Habilidades", "/#habilidades"],
   ["Experiencia", "/#experiencia"],
+  ["Habilidades", "/#habilidades"],
   ["Certificaciones", "/#certificaciones"],
   ["Contacto", "/#contacto"],
 ];
