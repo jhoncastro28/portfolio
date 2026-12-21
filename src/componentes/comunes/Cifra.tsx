@@ -1,6 +1,6 @@
 import { useVisto } from "@/hooks/useVisto";
 
-/** Cifra que gira como un odómetro y se detiene en el valor al entrar en pantalla. */
+/** Odómetro que se detiene en `valor` al entrar en pantalla. */
 export function Cifra({ valor, texto }: { valor: number; texto: string }) {
   const [ref, visto] = useVisto<HTMLParagraphElement>();
   const giro = Array.from({ length: 12 }, (_, i) => (valor + 9 + i) % 10); // la última es siempre `valor`

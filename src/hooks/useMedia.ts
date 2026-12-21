@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react";
 
-/** Dice si se cumple una media query y avisa cuando cambia. */
 export function useMedia(consulta: string) {
   return useSyncExternalStore(
     (avisar) => {

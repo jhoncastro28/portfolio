@@ -34,7 +34,7 @@ function leerFoto(img: HTMLImageElement, zona: HTMLElement): Escena {
   return {
     luz(x, y) {
       const fx = Math.round(Math.min(Math.max(x - x0, 0), ancho - 1)), fy = Math.round(Math.min(Math.max(y, 0), alto - 1)), i = (fy * ancho + fx) * 4;
-      const foto = suave(acotar((x - x0) / (ancho * 0.4))); // donde la foto se funde con el negro, manda el negro
+      const foto = suave(acotar((x - x0) / (ancho * 0.4)));
       return MALLA.luzFondo * (1 - foto) + ((d[i] + d[i + 1] + d[i + 2]) / 765) * foto;
     },
     cara: { x: x0 + ix + w * CARA.x, y: iy + h * CARA.y, rx: w * CARA.rx, ry: h * CARA.ry },
@@ -64,10 +64,8 @@ function tejer({ luz, cara }: Escena, ancho: number, alto: number) {
   return { puntos, lineas };
 }
 
-/** Cuánto se ve una línea según lo cerca que pase de la cara. */
 const velo = (c: Cara, { p, q }: Linea) => CARA.tenue + (1 - CARA.tenue) * suave(acotar((lejania(c, (p.x + q.x) / 2, (p.y + q.y) / 2) - 0.95) / 0.5));
 
-/** Pone en marcha la malla sobre la portada y devuelve cómo detenerla. */
 export function iniciarMalla(lienzo: HTMLCanvasElement, img: HTMLImageElement, palabra: HTMLElement) {
   const zona = lienzo.parentElement!, ctx = lienzo.getContext("2d")!;
   const corte = new AbortController(), { signal } = corte;
@@ -113,7 +111,6 @@ export function iniciarMalla(lienzo: HTMLCanvasElement, img: HTMLImageElement, p
       if (Math.abs(p.x - p.ax) + Math.abs(p.y - p.ay) > 0.4) vivo = true;
     }
     for (const l of lineas) {
-      // Las líneas muy estiradas se apagan; las cercanas al cursor se encienden
       const estira = distancia(l.p, l.q) / l.largo, cerca = 1 - Math.hypot((l.p.x + l.q.x) / 2 - centro.x, (l.p.y + l.q.y) / 2 - centro.y) / radio;
       const meta = Math.min(tope, l.base * velo(cara, l) * (estira > 1.15 ? Math.max(0.2, 1 - (estira - 1.15) * 2.5) : 1) * (encima && cerca > 0 ? 1 + cerca * cerca * (brillo - 1) : 1));
       if (Math.abs(meta - l.op) > 0.002) vivo = true;
@@ -126,7 +123,6 @@ export function iniciarMalla(lienzo: HTMLCanvasElement, img: HTMLImageElement, p
       Object.assign(cambio, rotulo);
     }
     palabra.style.transform = `translate(${rotulo.x + 14}px, ${rotulo.y - 14}px)`;
-    // Sin palabras sobre la cara ni sobre los enlaces
     const libre = [0, 0.5, 1].every((f) => lejania(cara, rotulo.x + 14 + palabra.offsetWidth * f, rotulo.y - 5) > 1.1);
     palabra.classList.toggle("visible", encima && libre && !sobreEnlace);
     cuadro = vivo ? requestAnimationFrame(paso) : 0; // en reposo no gasta nada

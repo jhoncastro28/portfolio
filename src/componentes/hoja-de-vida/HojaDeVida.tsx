@@ -1,10 +1,9 @@
 import { useRef } from "react";
 
 const PDF = "/Jhon-Castro-CV.pdf";
-// Imagen de la página del PDF: los celulares no muestran PDF incrustados. Si cambia el PDF, hay que volver a generarla.
+// Los celulares no muestran PDF incrustados, por eso hay una imagen. Si cambia el PDF, hay que regenerarla.
 const IMAGEN = "/Jhon-Castro-CV.webp";
 
-/** Botón que abre la hoja de vida en una ventana; desde ahí se descarga. */
 export function HojaDeVida() {
   const ventana = useRef<HTMLDialogElement>(null);
   const raiz = document.documentElement.classList;

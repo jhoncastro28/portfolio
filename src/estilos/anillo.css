@@ -8,7 +8,7 @@
 .pista { display: flex; align-items: center; gap: .45rem; margin-top: .55rem; color: var(--texto-2); font-size: .95rem; }
 .carta { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .carta > * { pointer-events: none; }
-/* El borde al señalar solo existe con mouse: en el celular sería trabajo extra en cada cuadro del giro */
+/* Solo con mouse: en el celular encarece cada cuadro del giro */
 @media (hover: hover) and (pointer: fine) {
   .carta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--verde); transition: box-shadow var(--t-hover) var(--ease); }
   .carta:hover::after { box-shadow: inset 0 0 0 5px var(--verde); }
@@ -25,8 +25,7 @@
 .desenfoque { position: absolute; z-index: 2500; inset: auto 0 0; height: 64px; background: rgb(244 244 242 / .4); backdrop-filter: blur(24px); pointer-events: none; }
 @media (max-width: 1099px) { .boton-sonido { right: auto; left: var(--lado); top: auto; bottom: 12px; translate: none; margin: 0 0 0 -.9rem; } }
 @media (max-width: 599px) { .dial p { max-width: 30vw; } .dial b { font-size: 1rem; } }
-/* En el celular el anillo llega hasta arriba: el título va sobre el color de fondo, que se desvanece hacia abajo.
-   Sin desenfoque, que en el celular frena el giro */
+/* En el celular el anillo llega hasta arriba. Sin desenfoque: frena el giro */
 @media (max-width: 767px) { .cab-fija { left: 0; right: 0; top: 0; padding: 1.4rem var(--lado) 2.2rem; background: linear-gradient(rgb(244 244 242 / .97) 68%, rgb(244 244 242 / 0)); } }
 .lista { display: grid; gap: 2.5rem; padding: 0 var(--lado); }
 .lista-foto { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radio); }

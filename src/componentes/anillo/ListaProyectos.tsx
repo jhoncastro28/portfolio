@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { Portada } from "@/componentes/portada";
 import type { PropsAnillo } from "./tipos";
 
-/** Sin movimiento: todos los proyectos a la vista, quietos. */
 export function ListaProyectos({ proyectos, titulo }: PropsAnillo) {
   return (
     <>

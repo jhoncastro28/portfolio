@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { useVisto } from "@/hooks/useVisto";
 
-/** Título cuyas letras suben una tras otra. El lector de pantalla recibe el texto completo. */
+/** Las letras se animan por separado; el lector de pantalla recibe el texto completo. */
 export function Titulo({ texto, nivel: H = "h2", margen, children }: { texto: string; nivel?: "h1" | "h2"; margen?: string; children?: ReactNode }) {
   const [ref, visto] = useVisto<HTMLHeadingElement>(margen);
   let n = 0;

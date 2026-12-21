@@ -1,11 +1,10 @@
 import type { Proyecto } from "./tipos";
 
-/** Ruta de una captura dentro de public/img/<slug>/. */
 const img = (slug: string) => (nombre: string) => `/img/${slug}/${nombre}.webp`;
 const pf = img("petfinder"), al = img("almendros"), sg = img("smartgrids"), cl = img("clasificadores"), du = img("d-una"), ds = img("datos-sinteticos");
 const pl = img("planificador"), co = img("colas");
 
-// Para agregar un proyecto basta con sumar un objeto a esta lista. Solo los primeros campos son obligatorios.
+// Para agregar un proyecto basta con sumar un objeto. Los campos opcionales están en tipos.ts.
 export const proyectos: Proyecto[] = [
   {
     slug: "petfinder", nombre: "PetFinder", categoria: "Full stack e IA", anio: "2026", portada: "mapa", color: "#8e1f3f", imagen: "/img/petfinder/portada.webp",

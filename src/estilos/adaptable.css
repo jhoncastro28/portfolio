@@ -8,7 +8,7 @@
   .tramo-cab, :is(.tramo-pantalla, .tramo-grafica) .captura { grid-template-columns: minmax(0, 1fr); }
   :is(.tramo-pantalla, .tramo-grafica) figcaption { position: static; grid-area: 2 / 1; max-width: none; }
   :is(.tramo-pantalla, .tramo-grafica) .captura-marco { grid-area: 1 / 1; }
-  /* Recorrido: cada tramo es una fila que se desliza de lado, en vez de una columna larga */
+  /* Recorrido: cada tramo se desliza de lado */
   .tramo { margin-top: 3rem; }
   .tramo-cab { margin-bottom: 1.4rem; padding-bottom: 1rem; gap: .5rem; }
   .tramo-cab p { font-size: 1rem; }

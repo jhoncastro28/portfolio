@@ -4,7 +4,6 @@ import { Redes } from "@/componentes/comunes";
 import { contacto } from "@/datos";
 import { enlaces, indice } from "./enlaces";
 
-/** Menú a pantalla completa. Se cierra con Escape o al elegir un enlace. */
 export function PanelMenu({ abierto, cerrar }: { abierto: boolean; cerrar: () => void }) {
   useEffect(() => {
     if (!abierto) return;

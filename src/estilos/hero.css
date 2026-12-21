@@ -1,7 +1,7 @@
 /* Hero: se queda quieto y la cortina lo tapa */
 .cortina { position: relative; z-index: 2; background: var(--bg); }
 .hero { position: sticky; z-index: 1; top: 0; min-height: 100svh; display: flex; flex-direction: column; padding: var(--cab) var(--lado) 2.5vw; overflow: clip; background: var(--negro); color: #fff; }
-/* Retrato: ocupa casi la mitad derecha, de arriba a abajo. Se funde con el negro a la izquierda, y se oscurece bajo el menú y el nombre */
+/* Retrato: se funde con el negro a la izquierda y se oscurece bajo el menú y el nombre */
 .hero-foto {
   --lados: linear-gradient(to right, transparent, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .55) 20%, rgb(0 0 0 / .9) 32%, #000 40%);
   --alto: linear-gradient(to top, rgb(0 0 0 / .25), rgb(0 0 0 / .42) calc(var(--fs-hero) * .9), #000 calc(var(--fs-hero) * 1.5), #000 calc(100% - var(--cab) * 1.4), rgb(0 0 0 / .55) calc(100% - var(--cab) * .8));

@@ -4,7 +4,6 @@ import { Visor } from "./Visor";
 
 const dos = (n: number) => String(n).padStart(2, "0");
 
-/** Las capturas del proyecto, por tramos. Al tocar una se abre en grande. */
 export function Recorrido({ tramos, nombre }: { tramos: Tramo[]; nombre: string }) {
   const todas = tramos.flatMap((t) => t.capturas);
   const [abierta, setAbierta] = useState<number | null>(null);

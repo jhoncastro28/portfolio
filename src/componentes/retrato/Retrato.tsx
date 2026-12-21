@@ -4,7 +4,7 @@ import { useMedia } from "@/hooks/useMedia";
 import foto from "@/recursos/fotos/jhon.webp";
 import { iniciarMalla } from "./malla";
 
-/** Foto de la portada. Con mouse, una malla cubre la portada y se abre alrededor del cursor; en pantallas táctiles, solo la foto. */
+/** La malla solo se activa con mouse; en pantallas táctiles queda la foto. */
 export function Retrato() {
   const img = useRef<HTMLImageElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);

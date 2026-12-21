@@ -9,7 +9,6 @@ import { Recorrido } from "./Recorrido";
 import { Vitrina } from "./Vitrina";
 
 const num = (i: number) => `/${String(i + 1).padStart(2, "0")}`;
-/** "github.com/usuario/repo" sin el protocolo, para mostrarlo junto al enlace. */
 const ruta = (url: string) => url.replace(/^https?:\/\//, "");
 
 export function Detalle() {

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { medidas, type Proyecto } from "@/datos";
 
-/** Franja del color del proyecto con una captura de pantalla o hasta tres de teléfono. */
 export function Vitrina({ proyecto: p }: { proyecto: Proyecto }) {
   const fotos = p.vitrina ?? [];
   const movil = fotos.length > 1;

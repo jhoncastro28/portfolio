@@ -5,8 +5,8 @@ import { acotar, empuje, modulo, TAU } from "./matematicas";
 import { preferencia, tic } from "./sonido";
 
 /**
- * Mueve las tarjetas de la escena `e` con el scroll, el cursor y el teclado.
- * Escribe directo en el DOM para no volver a dibujar React en cada cuadro. Devuelve cómo detenerlo.
+ * Gira las tarjetas con el scroll, el cursor y el teclado. Escribe directo en el DOM para no
+ * renderizar React en cada cuadro. Devuelve la función que lo detiene.
  */
 export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const caja = e.querySelector<HTMLElement>(".estante")!;
@@ -14,7 +14,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const lineas = [...e.querySelectorAll<HTMLElement>(".dial i")];
   const [nombre, categoria] = e.querySelectorAll<HTMLElement>(".dial b, .dial small");
   const n = cartas.length, rectos = cartas.map(() => 0);
-  // Último valor escrito por tarjeta: solo se toca el estilo cuando cambia, para no recalcular de más
+  // Último valor escrito por tarjeta, para tocar el estilo solo cuando cambia
   const previos = cartas.map(() => ({ z: "", o: "", pe: "" }));
   const telon = e.closest(".telon");
   const corte = new AbortController();
@@ -28,7 +28,6 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   const medir = () => {
     ancho = caja.offsetWidth;
     alto = caja.offsetHeight;
-    // El anillo se queda en pantalla lo justo para que el scroll pase por todos los proyectos
     recorrido = proyectos.length / porPixel;
     e.style.height = `${alto + recorrido}px`;
     inicio = sinPegar(() => e.getBoundingClientRect().top) + scrollY - parseFloat(getComputedStyle(caja).top);
@@ -64,11 +63,10 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
       const x = Math.cos(th) * rx, y = Math.sin(th) * R, z = -x * sb + y * sa;
       rectos[i] += ((sobre === i && p > 0.9 ? 1 : 0) - rectos[i]) * (1 - Math.exp(-dt * 12));
       const f = rectos[i];
-      // Al señalarla se endereza hasta mirar de frente, sin salir de su sitio
       const recta = f > 0.001 ? ` translate3d(${cw / 2}px,${ch / 2}px,0) rotateX(${-alfa * f}deg) rotateY(${-beta * f}deg) translate3d(${-cw / 2}px,${-ch / 2}px,0)` : "";
       const cerca = acotar((Math.cos(th) + 0.15) / 0.45, 0, 1);
       const s = c.style;
-      // El tamaño se da con scale y no con width/height: así el navegador solo mueve capas ya pintadas
+      // Tamaño con scale y no con width/height: así no se recalcula el diseño en cada cuadro
       s.transform = `translate3d(${ox}px,${oy}px,0) rotateY(${beta}deg) rotateX(${alfa}deg) translate3d(${x - cw / 2}px,${y - ch / 2}px,0)${recta} scale(${escala})`;
       const ant = previos[i];
       const zi = String(10 + Math.round(1000 + z) + (f > 0.01 ? 2000 : 0));
@@ -82,7 +80,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
     const lugar = giro + n / 4, fraccion = lugar - Math.floor(lugar);
     lineas.forEach((l, k) => {
       const dx = k - (LINEAS - 1) / 2 - fraccion, t = Math.min(1, Math.abs(dx) / ((LINEAS - 1) / 2 + 0.5));
-      // El largo va en scaleX: cambiar el ancho obligaría a recalcular el diseño en cada cuadro
+      // Largo con scaleX por la misma razón
       l.style.transform = `translateY(${dx * ENTRE_LINEAS}px) scaleX(${(1 - 0.7 * t).toFixed(3)})`;
       l.style.opacity = Math.max(0, 1 - t * t).toFixed(3);
     });
@@ -98,8 +96,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
     const dt = Math.min((ahora - ultimo) / 1000, 0.05);
     ultimo = ahora;
     cuadro = requestAnimationFrame(cuadroNuevo);
-    if (telon?.classList.contains("tapado")) return; // otra sección lo cubre: no hace falta moverlo
-    // La entrada espera a que el anillo ocupe buena parte de la pantalla
+    if (telon?.classList.contains("tapado")) return; // otra sección lo cubre
     if (entrada > 0 || caja.getBoundingClientRect().top < innerHeight * 0.45) entrada += dt;
     if (entrada > 0 && !document.hidden && !conTeclado) tiempo += dt;
     pintar(dt);
@@ -113,14 +110,13 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
     c.addEventListener("focus", () => {
       if (!c.matches(":focus-visible")) return;
       sobre = i;
-      conTeclado = true; // quieto mientras la persona lee
+      conTeclado = true;
       leerScroll(); // al enfocar, el navegador pudo haber movido la página
       foco += modulo(i - (giro + n / 4 + objetivo - pos) + n / 2, n) - n / 2;
       leerScroll();
     }, { signal });
     c.addEventListener("blur", () => { conTeclado = false; if (sobre === i) sobre = -1; }, { signal });
   });
-  // Medidas fijas: la escala de cada cuadro las agranda o achica sin volver a calcular el diseño
   cartas.forEach((c) => {
     c.style.width = `${AJUSTES.ancho}px`;
     c.style.height = `${AJUSTES.alto}px`;
@@ -129,7 +125,7 @@ export function iniciarMotor(e: HTMLElement, proyectos: Proyecto[]) {
   lineas.forEach((l) => { l.style.width = `${LINEA_MAX}px`; });
   addEventListener("scroll", leerScroll, { passive: true, signal });
   addEventListener("resize", medir, { signal });
-  const tamano = new ResizeObserver(medir); // lo de arriba también mueve la escena
+  const tamano = new ResizeObserver(medir);
   tamano.observe(document.body);
   medir();
   pos = objetivo;

@@ -18,10 +18,10 @@ export function Anillo3D({ proyectos, titulo }: PropsAnillo) {
     <div className="escena" ref={escena}>
       <div className="estante" onPointerUp={soltar} onPointerCancel={cancelar}>
         <header className="cab-fija">{titulo}</header>
-        {/* Las tarjetas van en su propia capa: así Safari no las pone delante de los textos al ordenarlas en 3D */}
+        {/* Capa propia: Safari ordena en 3D y pondría las tarjetas delante de los textos */}
         <div className="cartas">
           {tarjetas.map((p, i) => {
-            const copia = i >= proyectos.length; // las repetidas no se anuncian ni reciben foco
+            const copia = i >= proyectos.length; // las repetidas no se anuncian ni toman el foco
             return (
               <Link key={i} className="carta" to={`/proyectos/${p.slug}`} draggable={false} aria-label={`${p.nombre}, ${p.categoria}`}
                 aria-hidden={copia || undefined} tabIndex={copia ? -1 : undefined} onPointerDown={(ev) => pulsar(ev, p.slug)} onClick={clic}>

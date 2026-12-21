@@ -26,7 +26,7 @@ export interface Proyecto {
   anio: string;
   portada: Dibujo;
   color: string;
-  /** Captura real en 16:10, por ejemplo "/img/petfinder.webp". Si existe, reemplaza la portada dibujada. */
+  /** Captura en 16:10, por ejemplo "/img/petfinder/portada.webp". Si existe, reemplaza el dibujo. */
   imagen?: string;
   /** Capturas para la franja de color del detalle: una de pantalla o hasta tres de teléfono. */
   vitrina?: string[];

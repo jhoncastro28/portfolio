@@ -6,7 +6,6 @@ const logos = {
 
 interface Props { logo: keyof typeof logos; texto: string; dato: string; url: string }
 
-/** Botón con logo y, debajo, el dato escrito para quien prefiera copiarlo. */
 export function BotonContacto({ logo, texto, dato, url }: Props) {
   const contenido = <><svg viewBox="0 0 24 24" aria-hidden="true"><path d={logos[logo]} fill="currentColor" /></svg>{texto}</>;
   return (

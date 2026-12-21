@@ -24,7 +24,6 @@ export function Cabecera({ inicio, abierto, setAbierto }: Props) {
   useEffect(() => {
     const mover = () => {
       setCompacta(scrollY > (inicio ? innerHeight - 78 : 60));
-      // Toma el color del telón que tiene debajo
       const debajo = [...document.querySelectorAll(".telon")].filter((t) => t.getBoundingClientRect().top <= 26).pop();
       setOscura(!!debajo?.classList.contains("oscuro"));
     };

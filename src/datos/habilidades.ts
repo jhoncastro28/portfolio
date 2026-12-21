@@ -1,4 +1,4 @@
-// Todo lo de la hoja de vida y de los proyectos, por área. Los logros concretos van en experiencia.ts
+// Los logros concretos van en experiencia.ts; aquí solo las herramientas.
 export const habilidades = [
   { titulo: "Lenguajes", texto: "Java es el que más uso, Python para datos y simulación, TypeScript y JavaScript en web y móvil.", etiquetas: ["Java", "Python", "TypeScript", "JavaScript", "Scala", "PHP", "SQL"] },
   { titulo: "Backend y APIs", texto: "Servicios REST con Spring Boot y Node.js, y en proyectos con NestJS, FastAPI y Laravel.", etiquetas: ["Spring Boot", "Node.js", "NestJS", "FastAPI", "Laravel", "APIs REST", "Prisma"] },

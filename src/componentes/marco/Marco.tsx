@@ -6,13 +6,11 @@ import { useToque } from "@/hooks/useToque";
 import { Cabecera } from "./Cabecera";
 import { PanelMenu } from "./PanelMenu";
 
-/** Lo que comparten todas las páginas: cabecera, menú y pie. */
 export function Marco() {
   const { pathname, hash } = useLocation();
   const tipo = useNavigationType();
   const [abierto, setAbierto] = useState(false);
-  // Al abrir otra página, arriba del todo. En el celular el scroll por inercia puede seguir andando
-  // tras el toque y el navegador ignora el salto: se corta un instante y se vuelve a subir.
+  // En el celular la inercia del scroll puede anular el salto arriba: se corta un instante y se repite.
   useLayoutEffect(() => {
     if (tipo === "POP" || hash) return;
     const raiz = document.documentElement;

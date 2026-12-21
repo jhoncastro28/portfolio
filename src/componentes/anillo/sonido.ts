@@ -3,13 +3,12 @@
 export type Tono = "dial" | "click" | "bubble" | "pluck" | "wood" | "chime" | "glass";
 
 const NOTAS = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-/** Se recuerda al ir y volver de un proyecto. */
 export const preferencia = { silenciado: false };
 
 let nota = 0;
 let ctx: AudioContext | undefined;
 
-/** Solo funciona dentro de un gesto de la persona; antes, el navegador no deja sonar nada. */
+/** Debe llamarse dentro de un gesto: antes de eso el navegador no deja sonar nada. */
 export async function desbloquear() {
   ctx ??= new AudioContext();
   // En iPhone permite que suene aunque el interruptor esté en silencio

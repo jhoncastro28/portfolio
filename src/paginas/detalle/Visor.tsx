@@ -3,7 +3,6 @@ import { medidas, type Captura } from "@/datos";
 
 interface Props { capturas: Captura[]; indice: number | null; cambiar: (i: number | null) => void; nombre: string }
 
-/** Captura a pantalla completa, con flechas del teclado para pasar entre ellas y Esc para cerrar. */
 export function Visor({ capturas, indice, cambiar, nombre }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const total = capturas.length;

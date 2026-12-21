@@ -1,4 +1,3 @@
-/** Enlaces del menú: texto y destino. */
 export const enlaces = [
   ["Proyectos", "/#proyectos"],
   ["Experiencia", "/#experiencia"],

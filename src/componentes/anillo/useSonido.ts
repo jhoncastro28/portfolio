@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { desbloquear, listo, preferencia } from "./sonido";
 
-/** Estado del sonido del anillo y el botón que lo enciende o apaga. */
 export function useSonido() {
   const boton = useRef<HTMLButtonElement>(null);
   const [suena, setSuena] = useState(() => !preferencia.silenciado && listo());
