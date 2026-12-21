@@ -1,4 +1,4 @@
-// Generado a partir de las capturas en public/img: ancho y alto de cada una, para reservar su espacio.
+// Ancho y alto de cada captura de public/img, para reservar su espacio mientras carga.
 export const medidas: Record<string, [number, number]> = {
   "/img/petfinder/inicio.webp": [1440, 900],
   "/img/petfinder/busqueda.webp": [1440, 900],

@@ -1,6 +1,6 @@
 # Portafolio de Jhon Castro
 
-Sitio personal hecho con React, TypeScript y Vite.
+Sitio personal hecho con React, TypeScript y Vite: https://jhoncastro.pages.dev
 
 ```bash
 npm install
@@ -9,15 +9,19 @@ npm run build    # revisa los tipos y compila en dist/
 npm run preview  # sirve lo compilado
 ```
 
+Cada push a `main` se publica solo en Cloudflare Pages.
+
 ## Estructura
 
 ```
-public/               Archivos que se sirven tal cual: hoja de vida, favicon y cabeceras de seguridad
+public/               Archivos que se sirven tal cual
+  img/<slug>/         Portada y capturas de cada proyecto, en webp
+                      Además: hoja de vida, favicon y cabeceras de seguridad
 src/
   main.tsx            Arranque
   rutas.tsx           Qué página responde a cada dirección
   config/             Animaciones activas en el sitio
-  datos/              Textos, proyectos, experiencia y contacto
+  datos/              Textos, proyectos, experiencia, contacto y medidas de las capturas
   hooks/              Lógica de React reutilizable
   estilos/            CSS por partes; index.css define el orden
   recursos/           Fuentes propias
@@ -30,7 +34,8 @@ src/
     portada/          Imagen o ilustración de cada proyecto
   paginas/
     inicio/           Página principal, con un archivo por sección
-    detalle/          Página de cada proyecto
+    detalle/          Página de cada proyecto: vitrina de color, cifras animadas,
+                      recorrido de capturas y visor para ampliarlas
     no-encontrado/    Dirección que no existe
 ```
 
@@ -38,7 +43,10 @@ src/
 
 ## Cambios frecuentes
 
-- Agregar un proyecto: `src/datos/proyectos.ts`
+- Agregar un proyecto:
+  1. Sumar su objeto en `src/datos/proyectos.ts`. Los campos opcionales están descritos en `src/datos/tipos.ts`.
+  2. Poner sus imágenes en `public/img/<slug>/`: `portada.webp` de 800×500 y las capturas que use.
+  3. Anotar el ancho y alto de cada captura en `src/datos/medidas.ts`, para que la página reserve su espacio mientras carga.
 - Cambiar colores o tamaños: `src/estilos/variables.css`
 - Rotar animaciones: `src/config/animaciones.ts`
 - Ajustar el anillo (tono, velocidad, perspectiva): `src/componentes/anillo/ajustes.ts`
